@@ -1,22 +1,20 @@
 package es.uniovi.converter
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.EditText
-import android.widget.Toast
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
-    var euroToDollar: Double = 1.16
     lateinit var editTextEuros: EditText
     lateinit var editTextDollars: EditText
+
+    private lateinit var textViewExchangeRate: TextView
 
     private val viewModel: MainViewModel by viewModels()
 
@@ -34,6 +32,13 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        textViewExchangeRate = findViewById(R.id.textViewExchangeRate)
+
+        viewModel.exchangeRate.observe(this) { data ->
+            textViewExchangeRate.text =
+                "Cambio: ${data.rate} USD por EUR\nFecha: ${data.date}"
+        }
+
         viewModel.fetchExchangeRate()
     }
 
@@ -48,12 +53,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun onClickToEuros(view: View) {
-        val factor = 1 / viewModel.euroToDollar
-        convert(editTextDollars,editTextEuros, factor)
+        val rate = viewModel.exchangeRate.value?.rate ?: 1.16
+        convert(editTextDollars, editTextEuros, 1 / rate)
     }
 
-    fun onClickToDollars(view: android.view.View) {
-        val factor = viewModel.euroToDollar
-        convert(editTextEuros, editTextDollars, factor)
+    fun onClickToDollars(view: View) {
+        val rate = viewModel.exchangeRate.value?.rate ?: 1.16
+        convert(editTextEuros, editTextDollars, rate)
     }
 }

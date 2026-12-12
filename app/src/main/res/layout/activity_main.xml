@@ -70,5 +70,10 @@
                 android:onClick="onClickToEuros"
                 android:text="@string/button_to_euros" />
         </LinearLayout>
+        <TextView
+            android:id="@+id/textViewExchangeRate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cambio: 1.16 USD por EUR" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

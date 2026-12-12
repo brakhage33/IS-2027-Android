@@ -1,14 +1,22 @@
 package es.uniovi.converter
 
 import android.util.Log
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 
+data class ExchangeRateData(
+    val rate: Double,
+    val date: String
+)
+
 class MainViewModel : ViewModel() {
 
     // Ahora la tasa de cambio estará en el ViewModel en vez de en la Activity
-    var euroToDollar: Double = 1.16
+    val exchangeRate = MutableLiveData(
+        ExchangeRateData(1.16, "")
+    )
     var yaDescargado: Boolean = false  // Para evitar múltiples descargas
 
     // Lo que va dentro del bloque init se ejecuta cuando se crea el ViewModel
@@ -37,9 +45,14 @@ class MainViewModel : ViewModel() {
                     Log.e("MainViewModel", "Error al obtener el cambio: ${response.code()}")
                     return@launch
                 }
-                euroToDollar = exchangeRateResponse.rates.USD
+                exchangeRate.postValue(
+                    ExchangeRateData(
+                        rate = exchangeRateResponse.rates.USD,
+                        date = exchangeRateResponse.date
+                    )
+                )
                 yaDescargado = true
-                Log.d("MainViewModel","Cambio actualizado: $euroToDollar")
+                Log.d("MainViewModel","Cambio actualizado: ${exchangeRateResponse.rates.USD}")
             } catch (e: Exception) {
                 Log.e("MainViewModel", "Excepción al obtener el cambio: ${e.message}", e)
             }

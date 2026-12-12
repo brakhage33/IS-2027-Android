@@ -49,4 +49,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.1")
     // Activity KTX (para la sintaxis 'by viewModels')
     implementation("androidx.activity:activity-ktx:1.9.0")
+
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.1")
 }
