@@ -1,18 +1,24 @@
 package es.uniovi.converter
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     var euroToDollar: Double = 1.16
     lateinit var editTextEuros: EditText
     lateinit var editTextDollars: EditText
+
+    private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,6 +33,8 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        viewModel.fetchExchangeRate()
     }
 
     private fun convert(source: EditText, destination: EditText, factor: Double) {
@@ -40,9 +48,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun onClickToEuros(view: View) {
-        convert(editTextDollars, editTextEuros, euroToDollar)
+        val factor = 1 / viewModel.euroToDollar
+        convert(editTextDollars,editTextEuros, factor)
     }
-    fun onClickToDollars(view: View) {
-        convert(editTextEuros, editTextDollars, 1 / euroToDollar)
+
+    fun onClickToDollars(view: android.view.View) {
+        val factor = viewModel.euroToDollar
+        convert(editTextEuros, editTextDollars, factor)
     }
 }
