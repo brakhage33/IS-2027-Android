@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+.kotlin/
+
+# Volumen de datos de MariaDB del backend
+basedatos/
+__pycache__/
